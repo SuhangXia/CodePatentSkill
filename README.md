@@ -1,5 +1,9 @@
 # CodePatentSkill
 
+<p align="center">
+  <img src="assets/codepatentskill-poster.png" alt="CodePatentSkill 海报" width="100%">
+</p>
+
 **面向科技公司的本地优先 Code-to-Patent 技术交底书 Agent Skill**  
 把代码仓库、算法模块、README/设计文档、实验日志和历史交底书样本，安全地转化为中文发明技术交底书、附图包、风险报告和证据映射。
 

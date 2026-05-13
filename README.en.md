@@ -1,5 +1,9 @@
 # CodePatentSkill
 
+<p align="center">
+  <img src="assets/codepatentskill-poster.png" alt="CodePatentSkill poster" width="100%">
+</p>
+
 **A local-first Code-to-Patent Disclosure Agent Skill for technology companies**  
 Turn code repositories, algorithm modules, README/design documents, experiment logs, and previous invention disclosure samples into safe Chinese invention disclosure drafts, technical figure packages, Word documents, risk reports, and evidence maps.
 
