@@ -1,7 +1,7 @@
 # CodePatentSkill
 
 **A local-first Code-to-Patent Disclosure Agent Skill for technology companies**  
-Turn code repositories, algorithm modules, README/design documents, experiment logs, and previous invention disclosure samples into safe Chinese invention disclosure drafts, patent-style figures, Word documents, risk reports, and evidence maps.
+Turn code repositories, algorithm modules, README/design documents, experiment logs, and previous invention disclosure samples into safe Chinese invention disclosure drafts, technical figure packages, Word documents, risk reports, and evidence maps.
 
 [中文 README](README.md)
 
@@ -20,7 +20,7 @@ It can generate:
 - Chinese invention disclosure Markdown
 - Word `.docx`
 - invention point summaries
-- patent-style editable diagrams
+- editable technical-disclosure diagrams
 - figure captions and figure manifests
 - source/evidence trace maps
 - confidentiality risk reports
@@ -121,7 +121,7 @@ The style-distillation workflow extracts:
 
 This is not cloud training and not model fine-tuning. It is local corpus profiling and heuristic style distillation.
 
-### 4. Patent-style diagram generation
+### 4. Technical-disclosure diagram generation
 
 The tool can generate editable figure packages:
 
@@ -144,10 +144,10 @@ CodePatentSkill diagrams `
   --output outputs/diagrams
 ```
 
-Patent style means:
+Figure style means:
 
-- black-and-white module boxes
-- numbered modules such as 100/200/300/400
+- clean black-and-white module boxes, algorithm schematics, data-flow diagrams, or research-style mechanism figures
+- descriptive technical labels, without patent part-number labels
 - concise labels
 - no raw source code
 - no internal paths
@@ -392,6 +392,6 @@ Generated disclosure drafts place the following directly under `## 8. 附图说�
 - a detailed English image-generation prompt that users can copy into their drawing AI,
 - editable Mermaid source for engineering/IP review.
 
-The tool also writes `figure_prompts.md`, which collects all Chinese figure notes and English drawing prompts. Prompts require a black-and-white patent style, Chinese labels, numbered modules, and explicit safety constraints against source code, paths, customer names, unpublished metrics, and other confidential details.
+The tool also writes `figure_prompts.md`, which collects all Chinese figure notes and English drawing prompts. Prompts require a technical-disclosure or research-figure style, Chinese labels, and explicit safety constraints against source code, paths, customer names, unpublished metrics, and other confidential details. The prompts avoid patent part-number labels because those are typically added later by patent counsel.
 
 Figure prompts are not limited to system architecture diagrams. The prompt layer distinguishes system architecture, algorithm mechanism visualization, geometric/point-cloud/image-registration visualization, core module structure, and data-flow figures. For example, metal-ball image registration prompts ask for CT/CBCT slices, candidate fiducials, sphere fitting, point correspondences, coordinate frames, rigid transforms, and residual arrows; point-cloud registration prompts ask for source/target point sets, correspondence lines, before/after alignment, and residual vectors.

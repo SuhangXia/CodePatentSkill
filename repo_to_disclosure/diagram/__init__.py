@@ -1,2 +1,1 @@
-"""Patent-style diagram planning and rendering."""
-
+"""Technical-disclosure diagram planning and rendering."""

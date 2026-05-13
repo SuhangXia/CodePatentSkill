@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from repo_to_disclosure.diagram.models import DiagramEdge, DiagramNode, FigureSpec
 from repo_to_disclosure.models import Candidate, ScanBundle
 from repo_to_disclosure.security.redactor import redact_text
@@ -73,7 +75,11 @@ def detect_diagram_domain(scan: ScanBundle, candidates: list[Candidate]) -> str:
 
 
 def _clean_label(label: str, redaction_level: str) -> str:
-    return repair_mojibake(redact_text(label, level=redaction_level)).replace("\n", " ").strip()
+    cleaned = repair_mojibake(redact_text(label, level=redaction_level)).replace("\n", " ").strip()
+    # 技术交底书阶段不主动使用专利代理制图中的部件编号。
+    # 代理机构后续可按权利要求和附图规则自行添加部件编号。
+    cleaned = re.sub(r"^\s*\d{2,4}\s+", "", cleaned)
+    return cleaned.strip()
 
 
 def _safe_source_files(scan: ScanBundle, redaction_level: str) -> list[str]:
@@ -148,11 +154,11 @@ def _spec(
 def _system_architecture(scan: ScanBundle, domain: str, style: str, redaction_level: str) -> FigureSpec:
     if domain == "point_cloud":
         patent_nodes = [
-            ("N100", "100 点云/渲染特征输入模块"),
-            ("N200", "200 多尺度特征准备模块"),
-            ("N300", "300 时序上下文融合模块"),
-            ("N400", "400 熵概率估计模块"),
-            ("N500", "500 码流输出与渲染重建模块"),
+            ("N100", "点云/渲染特征输入模块"),
+            ("N200", "多尺度特征准备模块"),
+            ("N300", "时序上下文融合模块"),
+            ("N400", "熵概率估计模块"),
+            ("N500", "码流输出与渲染重建模块"),
         ]
         paper_nodes = [
             ("N100", "Point / rendering features"),
@@ -164,11 +170,11 @@ def _system_architecture(scan: ScanBundle, domain: str, style: str, redaction_le
         caption = "图1为本发明实施例提供的系统整体架构示意图。"
     elif domain == "registration":
         patent_nodes = [
-            ("N100", "100 CT/CBCT影像与标准点集输入模块"),
-            ("N200", "200 金属球候选区域提取模块"),
-            ("N300", "300 球心拟合与点集匹配模块"),
-            ("N400", "400 刚体配准矩阵求解模块"),
-            ("N500", "500 导航输出与误差评估模块"),
+            ("N100", "CT/CBCT影像与标准点集输入模块"),
+            ("N200", "标记球候选区域提取模块"),
+            ("N300", "球心拟合与点集匹配模块"),
+            ("N400", "刚体配准矩阵求解模块"),
+            ("N500", "导航输出与误差评估模块"),
         ]
         paper_nodes = [
             ("N100", "Image and reference points"),
@@ -180,11 +186,11 @@ def _system_architecture(scan: ScanBundle, domain: str, style: str, redaction_le
         caption = "图1为本发明实施例提供的标记球影像配准系统整体架构示意图。"
     elif domain == "robot_tcp":
         patent_nodes = [
-            ("N100", "100 机器人与导航位姿读取模块"),
-            ("N200", "200 坐标系变换链构建模块"),
-            ("N300", "300 TCP变换矩阵计算模块"),
-            ("N400", "400 机器人控制器写入模块"),
-            ("N500", "500 标定误差验证模块"),
+            ("N100", "机器人与导航位姿读取模块"),
+            ("N200", "坐标系变换链构建模块"),
+            ("N300", "TCP变换矩阵计算模块"),
+            ("N400", "机器人控制器写入模块"),
+            ("N500", "标定误差验证模块"),
         ]
         paper_nodes = [
             ("N100", "Robot and navigation pose input"),
@@ -196,11 +202,11 @@ def _system_architecture(scan: ScanBundle, domain: str, style: str, redaction_le
         caption = "图1为本发明实施例提供的机器人TCP标定系统整体架构示意图。"
     else:
         patent_nodes = [
-            ("N100", "100 输入数据获取模块"),
-            ("N200", "200 特征预处理模块"),
-            ("N300", "300 核心算法处理模块"),
-            ("N400", "400 输出生成模块"),
-            ("N500", "500 技术效果评估模块"),
+            ("N100", "输入数据获取模块"),
+            ("N200", "特征预处理模块"),
+            ("N300", "核心算法处理模块"),
+            ("N400", "输出生成模块"),
+            ("N500", "技术效果评估模块"),
         ]
         paper_nodes = [
             ("N100", "Input acquisition"),

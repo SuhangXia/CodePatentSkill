@@ -28,6 +28,15 @@ def scan_git(repo_root: str | Path) -> GitSummary:
     code, inside = _git(["rev-parse", "--is-inside-work-tree"], root)
     if code != 0 or inside.lower() != "true":
         return GitSummary(is_git_repo=False)
+    code, top_level = _git(["rev-parse", "--show-toplevel"], root)
+    if code != 0:
+        return GitSummary(is_git_repo=False)
+    try:
+        git_root = Path(top_level).resolve()
+    except OSError:
+        return GitSummary(is_git_repo=False)
+    if git_root != root:
+        return GitSummary(is_git_repo=False)
 
     _, branch = _git(["rev-parse", "--abbrev-ref", "HEAD"], root)
     _, commit = _git(["rev-parse", "--short", "HEAD"], root)

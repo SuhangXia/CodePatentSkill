@@ -23,7 +23,7 @@ Use this skill when the user asks to:
 
 - generate a 技术交底书 / 专利交底书 / invention disclosure / patent disclosure from code;
 - extract patentable technical points from a repository;
-- generate patent-style figures, flowcharts, captions, or evidence maps;
+- generate technical-disclosure figures, flowcharts, captions, or evidence maps;
 - produce Markdown or Word disclosure drafts;
 - run a local confidentiality risk check;
 - create a sanitized prior-art query plan;
@@ -112,6 +112,6 @@ When the user provides prior technical disclosure samples and corresponding code
 
 This skill generates Markdown and Word disclosure outputs. It does not generate LaTeX or PDF disclosure files.
 
-For every figure location inside the disclosure, include a Chinese figure-placement note first, then a detailed English image-generation prompt that the user can copy into a drawing AI, followed by editable Mermaid source. The prompt must not assume every figure is a system architecture diagram. Use architecture prompts for system figures, scientific algorithm-visualization prompts for algorithm figures, and geometry/point-cloud/image-registration prompts when the invention concerns registration, calibration, point sets, or medical images. The prompt must preserve Chinese labels and patent-style module numbering while forbidding source code, internal paths, customer names, dataset paths, project codenames, exact unpublished metrics, and logos.
+For every figure location inside the disclosure, include a Chinese figure-placement note first, then a detailed English image-generation prompt that the user can copy into a drawing AI, followed by editable Mermaid source. The prompt must not assume every figure is a system architecture diagram. Use architecture prompts for system figures, scientific algorithm-visualization prompts for algorithm figures, and geometry/point-cloud/image-registration prompts when the invention concerns registration, calibration, point sets, or medical images. The prompt must preserve Chinese technical labels while forbidding source code, internal paths, customer names, dataset paths, project codenames, exact unpublished metrics, logos, and patent part-number labels. Do not add agency-style component numbering in technical disclosure figures; patent counsel can add formal part numbers later.
 
 For mathematical patent disclosure styles such as robot TCP calibration, navigation registration, metal-ball/fiducial image registration, DRR/MPR projection, pose planning, or respiratory phase detection, prefer coordinate-system definitions, homogeneous transform matrices, objective functions, and error metrics.

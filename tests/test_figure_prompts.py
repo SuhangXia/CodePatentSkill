@@ -40,6 +40,7 @@ class FigurePromptTests(unittest.TestCase):
         self.assertIn("coordinate frames", prompt)
         self.assertIn("residual arrows", prompt)
         self.assertIn("Do not include source code", prompt)
+        self.assertIn("Do not add patent part-number labels", prompt)
 
     def test_point_cloud_algorithm_prompt_mentions_registration_visual_elements(self) -> None:
         scan = ScanBundle(

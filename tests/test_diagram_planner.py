@@ -27,7 +27,9 @@ class DiagramPlannerTests(unittest.TestCase):
         specs = plan_figures(scan, [candidate], style="patent", redaction_level="high")
         self.assertGreaterEqual(len(specs), 3)
         self.assertEqual(specs[0].figure_type, "system_architecture")
-        self.assertIn("100 点云/渲染特征输入模块", [node.label for node in specs[0].nodes])
+        labels = [node.label for node in specs[0].nodes]
+        self.assertIn("点云/渲染特征输入模块", labels)
+        self.assertTrue(all(not label[:3].isdigit() for label in labels))
         self.assertTrue(all(spec.style == "patent" for spec in specs))
         self.assertNotIn("src/entropy_model.py", " ".join(sum((spec.source_files for spec in specs), [])))
 

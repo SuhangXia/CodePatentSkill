@@ -59,6 +59,29 @@ class DisclosureGeneratorTests(unittest.TestCase):
         self.assertIn(r"e_{TCP}", text)
         self.assertIn("S2：将机器人当前 TCP 复位为法兰坐标系", text)
 
+    def test_tcp_signal_takes_priority_over_marker_registration_noise(self) -> None:
+        scan = ScanBundle(
+            repo_root="/repo",
+            module="modules/tcp_calibration",
+            files=[
+                FileSummary(
+                    "modules/tcp_calibration/src/tcp_calibration.cpp",
+                    "cpp",
+                    100,
+                    "abc",
+                    "SetTCPToFlange CalculateFlangeToTCP robot flange probe TCP calibration marker landmark metal ball registration",
+                    "source_code",
+                )
+            ],
+            git=GitSummary(is_git_repo=False),
+        )
+        candidates = extract_candidates(scan)
+        result = generate_disclosure(scan, candidates, SecurityReport(), version="detailed", redaction_level="medium")
+        text = result.disclosure_markdown
+        self.assertIn("TCP", text)
+        self.assertIn(r"{}^{Flange}T_{TCP}", text)
+        self.assertNotIn(r"{}^{Ref}T_{Img}", text)
+
     def test_fiducial_registration_disclosure_contains_formulas(self) -> None:
         scan = ScanBundle(
             repo_root="/repo",

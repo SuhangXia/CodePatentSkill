@@ -81,7 +81,7 @@ def _visual_note_zh(spec: FigureSpec) -> str:
         return "建议画出影像体数据、候选球心集合、有序对应点集、配准变换矩阵和导航显示结果之间的数据演化。"
     if spec.figure_type == "core_module_structure":
         return "建议画成清晰模块结构图，可采用分组框或泳道结构，但避免展示源码级函数名。"
-    return "建议画成简洁的专利式模块图，模块编号清楚，箭头关系明确，便于代理人理解技术方案。"
+    return "建议画成简洁的技术交底书示意图，使用描述性模块名称和清晰箭头，不添加代理机构制图编号。"
 
 
 def chinese_placement_note(spec: FigureSpec) -> str:
@@ -99,8 +99,8 @@ def _visual_form_en(spec: FigureSpec) -> str:
     domain = _prompt_domain(spec)
     if spec.figure_type == "system_architecture":
         return (
-            "Create a patent-style system architecture diagram with numbered rectangular modules, "
-            "clear arrows, and a left-to-right structure."
+            "Create a clean technical system architecture diagram with descriptive rectangular modules, "
+            "clear arrows, and a left-to-right or top-to-bottom structure. Do not use patent part-number labels."
         )
     if spec.figure_type == "algorithm_flow" and domain == "metal_ball_registration":
         return (
@@ -143,7 +143,8 @@ def _visual_form_en(spec: FigureSpec) -> str:
 def _style_instruction(spec: FigureSpec) -> str:
     if spec.figure_type == "system_architecture" or spec.style == "patent":
         return (
-            "Use a black-and-white patent disclosure style for module boxes and arrows. "
+            "Use a clean black-and-white technical disclosure style with simple boxes, arrows, axes, and callouts. "
+            "Do not add patent part-number labels; those are added later by patent counsel if needed. "
             "For algorithm visualization panels, light grayscale shading is allowed to distinguish image/point-set examples."
         )
     return (
@@ -165,12 +166,12 @@ Use these Chinese labels as callouts, panel titles, module labels, or annotation
 {chr(10).join(f"- {label}" for label in labels)}
 Preserve the following logical order or relationships:
 {chr(10).join(f"- {edge}" for edge in edges)}
-If module numbers such as 100/200/300/400/500 appear, preserve them exactly.
+Do not add patent part-number labels. Use descriptive technical labels only.
 For algorithm visualizations, prefer concrete scientific elements such as image slices, point sets, fitted spheres, coordinate axes, correspondence lines, transformation arrows, before/after alignment panels, and residual-error arrows when they match the technical topic.
 The figure must not be a marketing graphic and must not be a random decorative AI image.
-Do not include source code, file paths, dataset locations, access credentials, third-party identities, company logos, undisclosed codenames, exact benchmark values, or unpublished experimental numbers.
+Do not include source code, file paths, dataset locations, access credentials, third-party identities, company logos, undisclosed codenames, exact benchmark values, unpublished experimental numbers, or patent part-number labels.
 Do not add extra proprietary modules beyond the labels above unless needed only for visual clarity.
-Make the final image suitable for insertion into a Chinese technical disclosure document; keep it editable and easy for an engineer or patent attorney to redraw.
+Make the final image suitable for insertion into a Chinese technical disclosure document; keep it editable and easy for an engineer or patent attorney to redraw later.
 """.strip()
     return repair_mojibake(prompt)
 

@@ -1,4 +1,4 @@
-"""Generate Chinese patent-style figure captions."""
+"""Generate Chinese technical-disclosure figure captions."""
 
 from __future__ import annotations
 
@@ -17,4 +17,3 @@ def render_figure_captions(specs: list[FigureSpec]) -> str:
         lines.append(captions_by_type.get(spec.figure_type, spec.caption_zh) + "  ")
     lines.append("")
     return "\n".join(lines)
-

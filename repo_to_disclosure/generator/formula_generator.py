@@ -675,10 +675,10 @@ $$
 
 
 def render_formula_section(scan: ScanBundle, candidate: Candidate) -> str:
-    if is_fiducial_registration_context(scan, candidate):
-        return render_fiducial_registration_formula_section().strip()
     if is_tcp_calibration_context(scan, candidate):
         return render_tcp_formula_section().strip()
+    if is_fiducial_registration_context(scan, candidate):
+        return render_fiducial_registration_formula_section().strip()
     sections: list[str] = []
     if _contains_any(scan, candidate, POSE_PLANNING_TOKENS):
         sections.append(render_pose_planning_formula_section().strip())

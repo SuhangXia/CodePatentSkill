@@ -165,7 +165,7 @@ def _has_tcp_signal(text: str) -> bool:
 
 
 def _has_fiducial_registration_signal(text: str) -> bool:
-    return any(token in text for token in FIDUCIAL_MARKER_HINTS)
+    return any(token in text for token in FIDUCIAL_MARKER_HINTS) and not _has_tcp_signal(text)
 
 
 def _domain_from_text(text: str) -> str:
