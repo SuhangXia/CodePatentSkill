@@ -1,0 +1,27 @@
+"""Optional Graphviz DOT rendering for planned figures."""
+
+from __future__ import annotations
+
+from repo_to_disclosure.diagram.models import FigureSpec
+
+
+def _dot_label(label: str) -> str:
+    return label.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def render_dot(spec: FigureSpec) -> str:
+    rankdir = "LR" if spec.figure_type in {"system_architecture", "data_flow"} else "TB"
+    lines = [
+        "digraph G {",
+        f"  graph [rankdir={rankdir}, bgcolor=white];",
+        "  node [shape=box, color=black, fontname=\"SimHei\", style=\"rounded\"];",
+        "  edge [color=black];",
+    ]
+    for node in spec.nodes:
+        lines.append(f'  {node.id} [label="{_dot_label(node.label)}"];')
+    for edge in spec.edges:
+        label = f' [label="{_dot_label(edge.label)}"]' if edge.label else ""
+        lines.append(f"  {edge.source} -> {edge.target}{label};")
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+

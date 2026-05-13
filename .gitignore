@@ -1,0 +1,87 @@
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+site/
+
+# Test, coverage, and local runtime caches
+.pytest_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.test_tmp/
+pytest-cache-files-*/
+tmp*/
+*.tmp
+*.temp
+*.log
+
+# Virtual environments and local configuration
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Generated CodePatentSkill outputs and project packages
+outputs/
+output/
+runs/
+projects/
+artifacts/
+style_distillation/
+word_layout_check*/
+audit_offline/
+audit_hybrid/
+audit_query_plan/
+audit_security/
+fix_audit_*/
+
+# Generated disclosure package files if accidentally written outside outputs/
+invention_points.md
+invention_disclosure_*.md
+secret_risk_report.md
+redaction_log.json
+source_trace_map.json
+reviewer_questions.md
+mermaid_flowchart.md
+prior_art_query_plan.md
+scan_report.json
+figure_captions.md
+figure_prompts.md
+figure_manifest.json
+diagram_safety_report.md
+project_memory.json
+project_memory.md
+project_edit_log.md
+figures/
+disclosure.docx
+disclosure.pdf
+
+# Private local corpora and confidential sample files
+private/
+private_corpus/
+patent_samples/
+reference_patents/
+confidential/
+*.doc
+*.docx
+*.pdf
+*.ppt
+*.pptx
+*.xls
+*.xlsx
+
+# Local audit/check reports
+IMPLEMENTATION_AUDIT.md
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

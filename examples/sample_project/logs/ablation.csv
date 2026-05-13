@@ -1,0 +1,4 @@
+method,bpp,psnr,lpips,fps
+baseline,0.35,29.5,0.038,8.0
+ours,0.25,32.0,0.026,11.3
+

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "CodePatentSkill"
+version = "0.1.0"
+description = "Local-first code-to-patent invention disclosure skill for confidential R&D teams"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "CodePatentSkill contributors" }]
+license = { text = "MIT" }
+keywords = [
+  "patent-disclosure",
+  "invention-disclosure",
+  "code-to-patent",
+  "CodePatentSkill",
+  "agent-skill",
+  "local-first",
+  "confidential-ai",
+  "style-distillation",
+  "technology-disclosure",
+  "chinese-patent",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+CodePatentSkill = "repo_to_disclosure.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["repo_to_disclosure*", "CodePatentSkill*"]
+
+[tool.setuptools.package-data]
+repo_to_disclosure = ["templates/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+cache_dir = ".test_tmp/pytest_cache"
+addopts = "-p no:cacheprovider"
